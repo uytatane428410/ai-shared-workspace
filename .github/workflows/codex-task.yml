@@ -21,10 +21,13 @@ jobs:
       github.actor == github.repository_owner &&
       github.triggering_actor == github.repository_owner &&
       github.event.issue.user.login == github.repository_owner
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, windows, codex-pc]
     timeout-minutes: 30
     permissions:
       contents: read
+    defaults:
+      run:
+        shell: powershell
     outputs:
       base_sha: ${{ steps.base.outputs.sha }}
       has_changes: ${{ steps.patch.outputs.has_changes }}
@@ -37,59 +40,142 @@ jobs:
 
       - name: Record the base commit
         id: base
-        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-
-      - name: Combine task instructions and issue data
         run: |
-          python3 - <<'PY'
-          import json
-          import os
-          from pathlib import Path
+          $ErrorActionPreference = 'Stop'
+          Set-Location -LiteralPath $env:GITHUB_WORKSPACE
+          $sha = (& git rev-parse HEAD | Out-String).Trim()
+          if ($LASTEXITCODE -ne 0 -or $sha -notmatch '^[0-9a-f]{40}$') {
+            throw 'Could not determine the checked-out base commit.'
+          }
+          $utf8 = [System.Text.UTF8Encoding]::new($false)
+          [System.IO.File]::AppendAllText($env:GITHUB_OUTPUT, "sha=$sha`n", $utf8)
 
-          event = json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_text(encoding='utf-8'))
-          issue = event['issue']
-          instructions = Path('.github/codex/prompts/task.md').read_text(encoding='utf-8')
-          prompt = (
-              instructions + '\n\n---\n\n'
-              + f"## 対象Issue #{issue['number']}\n\n"
-              + '### タイトル\n\n' + issue['title'] + '\n\n'
-              + '### 本文\n\n' + (issue.get('body') or '（本文なし）') + '\n'
+      - name: Locate and verify the signed-in local Codex CLI
+        id: cli
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $candidates = @()
+          $onPath = Get-Command codex.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+          if ($onPath) { $candidates += $onPath.Source }
+
+          # The desktop app may be installed without adding its CLI to the runner's PATH.
+          $packages = @(Get-AppxPackage -Name OpenAI.Codex -ErrorAction SilentlyContinue | Sort-Object Version -Descending)
+          foreach ($package in $packages) {
+            $candidates += Join-Path $package.InstallLocation 'app\resources\codex.exe'
+          }
+          if ($env:USERPROFILE) {
+            $candidates += Join-Path $env:USERPROFILE '.local\bin\codex.exe'
+            $candidates += Join-Path $env:USERPROFILE '.codex\bin\codex.exe'
+          }
+          if ($env:APPDATA) {
+            $arch = if ($env:PROCESSOR_ARCHITECTURE -eq 'ARM64') { 'arm64' } else { 'x64' }
+            $roots = @(
+              (Join-Path $env:APPDATA 'npm\node_modules\@openai\codex'),
+              (Join-Path $env:APPDATA "npm\node_modules\@openai\codex-win32-$arch")
+            )
+            $archPattern = if ($arch -eq 'arm64') { 'aarch64|win32-arm64' } else { 'x86_64|win32-x64' }
+            foreach ($root in $roots) {
+              if (Test-Path -LiteralPath $root -PathType Container) {
+                $candidates += Get-ChildItem -LiteralPath $root -Filter codex.exe -File -Recurse -ErrorAction SilentlyContinue |
+                  Where-Object { $_.FullName -match $archPattern } | Select-Object -ExpandProperty FullName
+              }
+            }
+          }
+          $codexPath = $candidates | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } | Select-Object -First 1
+          if (-not $codexPath) {
+            throw 'Codex CLI was not found. Run this runner under the Windows account with Codex installed and signed in; no task was started.'
+          }
+          $codexPath = (Resolve-Path -LiteralPath $codexPath).Path
+          $version = (& $codexPath --version | Out-String).Trim()
+          if ($LASTEXITCODE -ne 0) { throw 'codex --version failed.' }
+          Write-Host "Codex executable: $codexPath"
+          Write-Host $version
+          $execHelp = (& $codexPath exec --help | Out-String)
+          if ($LASTEXITCODE -ne 0) { throw 'codex exec --help failed.' }
+          foreach ($flag in @('--sandbox', '--ignore-user-config', '--ephemeral', '--output-last-message')) {
+            if (-not $execHelp.Contains($flag)) { throw "Installed Codex does not support $flag." }
+          }
+          # Approval is a global option in the installed CLI, before the exec subcommand.
+          $parseHelp = (& $codexPath --ask-for-approval never exec --sandbox workspace-write --ignore-user-config --ephemeral --help | Out-String)
+          if ($LASTEXITCODE -ne 0) { throw 'Installed Codex rejected the non-interactive permission flags.' }
+          $utf8 = [System.Text.UTF8Encoding]::new($false)
+          [System.IO.File]::AppendAllText($env:GITHUB_OUTPUT, "path=$codexPath`n", $utf8)
+
+      - name: Combine task instructions and issue data outside the checkout
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $utf8 = [System.Text.UTF8Encoding]::new($false)
+          $workspace = [System.IO.Path]::GetFullPath($env:GITHUB_WORKSPACE).TrimEnd('\', '/')
+          $transfer = [System.IO.Path]::GetFullPath((Join-Path $env:RUNNER_TEMP "codex-task-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"))
+          if ($transfer.Equals($workspace, [System.StringComparison]::OrdinalIgnoreCase) -or
+              $transfer.StartsWith($workspace + [System.IO.Path]::DirectorySeparatorChar, [System.StringComparison]::OrdinalIgnoreCase)) {
+            throw 'Runner temporary files must be outside the checkout.'
+          }
+          if (Test-Path -LiteralPath $transfer) { throw 'This attempt already has temporary files; refusing to reuse stale output.' }
+          New-Item -ItemType Directory -Path $transfer -Force | Out-Null
+          $eventData = [System.IO.File]::ReadAllText($env:GITHUB_EVENT_PATH, $utf8) | ConvertFrom-Json
+          $issue = $eventData.issue
+          $template = Join-Path $workspace '.github\codex\prompts\task.md'
+          $instructions = [System.IO.File]::ReadAllText($template, $utf8)
+          # Issue text is data, never interpolated into executable PowerShell source.
+          $prompt = $instructions + "`n`n---`n`n## Issue #" + [string]$issue.number +
+            "`n`n### Title`n`n" + [string]$issue.title + "`n`n### Body`n`n" + [string]$issue.body + "`n"
+          [System.IO.File]::WriteAllText((Join-Path $transfer 'prompt.md'), $prompt, $utf8)
+
+      - name: Run local Codex non-interactively with existing ChatGPT sign-in
+        env:
+          CODEX_EXE: ${{ steps.cli.outputs.path }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $utf8 = [System.Text.UTF8Encoding]::new($false)
+          $OutputEncoding = $utf8
+          $transfer = Join-Path $env:RUNNER_TEMP "codex-task-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          $prompt = Join-Path $transfer 'prompt.md'
+          $final = Join-Path $transfer 'final-message.md'
+          if (-not (Test-Path -LiteralPath $prompt -PathType Leaf)) { throw 'Combined prompt file is missing.' }
+          if (-not (Test-Path -LiteralPath $env:CODEX_EXE -PathType Leaf)) { throw 'Resolved Codex executable is missing.' }
+          # Keep the runner user's existing auth/CODEX_HOME; do not load personal tool/provider config.
+          $codexArgs = @(
+            '--ask-for-approval', 'never', 'exec',
+            '--sandbox', 'workspace-write', '--ignore-user-config', '--ephemeral',
+            '--cd', $env:GITHUB_WORKSPACE, '--output-last-message', $final, '-'
           )
-          temporary = Path(os.environ['RUNNER_TEMP'])
-          (temporary / 'codex-transfer').mkdir(exist_ok=True)
-          (temporary / 'codex-issue-prompt.md').write_text(prompt, encoding='utf-8')
-          PY
+          Get-Content -LiteralPath $prompt -Raw -Encoding UTF8 | & $env:CODEX_EXE @codexArgs
+          if ($LASTEXITCODE -ne 0) { throw "Codex failed with exit code $LASTEXITCODE." }
+          if (-not (Test-Path -LiteralPath $final -PathType Leaf)) { throw 'Codex did not write its final message.' }
+          if ((Get-Item -LiteralPath $final).Length -eq 0) { throw 'Codex wrote an empty final message.' }
 
-      - name: Run Codex with workspace permissions
-        uses: openai/codex-action@v1
-        with:
-          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
-          permission-profile: ":workspace"
-          prompt-file: ${{ runner.temp }}/codex-issue-prompt.md
-          output-file: ${{ runner.temp }}/codex-transfer/final-message.md
-
-      - name: Stage changes and export a binary patch
+      - name: Stage changes and export a binary patch with Git native output
         id: patch
         env:
           BASE_SHA: ${{ steps.base.outputs.sha }}
         run: |
-          set -euo pipefail
-          test -f "$RUNNER_TEMP/codex-transfer/final-message.md"
-          git add --all -- .
-          git diff --cached --binary --full-index --no-renames "$BASE_SHA" -- > "$RUNNER_TEMP/codex-transfer/changes.patch"
-          if git diff --cached --quiet "$BASE_SHA" --; then
-            echo "has_changes=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "has_changes=true" >> "$GITHUB_OUTPUT"
-          fi
+          $ErrorActionPreference = 'Stop'
+          Set-Location -LiteralPath $env:GITHUB_WORKSPACE
+          $transfer = Join-Path $env:RUNNER_TEMP "codex-task-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          $patchFile = Join-Path $transfer 'changes.patch'
+          $final = Join-Path $transfer 'final-message.md'
+          if (-not (Test-Path -LiteralPath $final -PathType Leaf)) { throw 'Final message file is missing.' }
+          & git add --all -- .
+          if ($LASTEXITCODE -ne 0) { throw 'git add failed.' }
+          # Git writes the patch bytes itself; never use PowerShell > or Out-File here.
+          & git diff --cached --binary --full-index --no-renames "--output=$patchFile" $env:BASE_SHA --
+          if ($LASTEXITCODE -ne 0) { throw 'Binary patch export failed.' }
+          & git diff --cached --quiet $env:BASE_SHA --
+          $diffExit = $LASTEXITCODE
+          if ($diffExit -eq 0) { $hasChanges = 'false' }
+          elseif ($diffExit -eq 1) { $hasChanges = 'true' }
+          else { throw "git diff failed with exit code $diffExit." }
+          $utf8 = [System.Text.UTF8Encoding]::new($false)
+          [System.IO.File]::AppendAllText($env:GITHUB_OUTPUT, "has_changes=$hasChanges`n", $utf8)
 
       - name: Transfer the patch and final message
         uses: actions/upload-artifact@v4
         with:
           name: codex-task-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
-            ${{ runner.temp }}/codex-transfer/changes.patch
-            ${{ runner.temp }}/codex-transfer/final-message.md
+            ${{ runner.temp }}/codex-task-${{ github.run_id }}-${{ github.run_attempt }}/changes.patch
+            ${{ runner.temp }}/codex-task-${{ github.run_id }}-${{ github.run_attempt }}/final-message.md
           if-no-files-found: error
           retention-days: 7
 

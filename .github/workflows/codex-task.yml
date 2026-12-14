@@ -171,6 +171,8 @@ jobs:
           if ($diffExit -eq 0) { $hasChanges = 'false' }
           elseif ($diffExit -eq 1) { $hasChanges = 'true' }
           else { throw "git diff failed with exit code $diffExit." }
+          # Actions appends exit LASTEXITCODE; diff exit 1 means changes, not failure.
+          $global:LASTEXITCODE = 0
           $utf8 = [System.Text.UTF8Encoding]::new($false)
           [System.IO.File]::AppendAllText($env:GITHUB_OUTPUT, "has_changes=$hasChanges`n", $utf8)
 

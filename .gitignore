@@ -1,0 +1,17 @@
+# Local and sensitive data
+*.sqlite
+*.sqlite3
+*.db
+.env
+.env.*
+*.key
+*.pem
+credentials*
+*secret*
+*token*
+
+# Large learning materials and generated media
+*.pdf
+*.mp3
+*.mp4
+*.zip

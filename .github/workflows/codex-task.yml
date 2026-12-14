@@ -95,8 +95,8 @@ jobs:
           foreach ($flag in @('--sandbox', '--ignore-user-config', '--ephemeral', '--output-last-message')) {
             if (-not $execHelp.Contains($flag)) { throw "Installed Codex does not support $flag." }
           }
-          # Approval is a global option in the installed CLI, before the exec subcommand.
-          $parseHelp = (& $codexPath --ask-for-approval never exec --sandbox workspace-write --ignore-user-config --ephemeral --help | Out-String)
+          # exec must receive explicit config overrides; global approval flags are not reliably forwarded.
+          $parseHelp = (& $codexPath exec --config 'approval_policy="never"' --config 'sandbox_mode="workspace-write"' --config 'windows.sandbox="elevated"' --sandbox workspace-write --ignore-user-config --ephemeral --help | Out-String)
           if ($LASTEXITCODE -ne 0) { throw 'Installed Codex rejected the non-interactive permission flags.' }
           $utf8 = [System.Text.UTF8Encoding]::new($false)
           [System.IO.File]::AppendAllText($env:GITHUB_OUTPUT, "path=$codexPath`n", $utf8)
@@ -134,9 +134,14 @@ jobs:
           $final = Join-Path $transfer 'final-message.md'
           if (-not (Test-Path -LiteralPath $prompt -PathType Leaf)) { throw 'Combined prompt file is missing.' }
           if (-not (Test-Path -LiteralPath $env:CODEX_EXE -PathType Leaf)) { throw 'Resolved Codex executable is missing.' }
-          # Keep the runner user's existing auth/CODEX_HOME; do not load personal tool/provider config.
+          # Keep existing auth/CODEX_HOME while ignoring personal tool/provider config.
+          # Explicit exec overrides enforce never; Windows sandbox setup prevents read-only fallback.
+          # 'elevated' selects the restricted Windows sandbox, not unrestricted command execution.
           $codexArgs = @(
-            '--ask-for-approval', 'never', 'exec',
+            'exec',
+            '--config', 'approval_policy="never"',
+            '--config', 'sandbox_mode="workspace-write"',
+            '--config', 'windows.sandbox="elevated"',
             '--sandbox', 'workspace-write', '--ignore-user-config', '--ephemeral',
             '--cd', $env:GITHUB_WORKSPACE, '--output-last-message', $final, '-'
           )

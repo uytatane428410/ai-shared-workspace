@@ -1,0 +1,244 @@
+name: Codex issue task
+
+on:
+  issues:
+    types: [labeled]
+
+permissions: {}
+
+concurrency:
+  group: codex-issue-${{ github.repository }}-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  codex:
+    if: >-
+      github.event.label.name == 'codex' &&
+      github.actor == github.repository_owner &&
+      github.triggering_actor == github.repository_owner &&
+      github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    outputs:
+      base_sha: ${{ steps.base.outputs.sha }}
+      has_changes: ${{ steps.patch.outputs.has_changes }}
+    steps:
+      - name: Check out main without persisted credentials
+        uses: actions/checkout@v5
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Record the base commit
+        id: base
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Combine task instructions and issue data
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          event = json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_text(encoding='utf-8'))
+          issue = event['issue']
+          instructions = Path('.github/codex/prompts/task.md').read_text(encoding='utf-8')
+          prompt = (
+              instructions + '\n\n---\n\n'
+              + f"## 対象Issue #{issue['number']}\n\n"
+              + '### タイトル\n\n' + issue['title'] + '\n\n'
+              + '### 本文\n\n' + (issue.get('body') or '（本文なし）') + '\n'
+          )
+          temporary = Path(os.environ['RUNNER_TEMP'])
+          (temporary / 'codex-transfer').mkdir(exist_ok=True)
+          (temporary / 'codex-issue-prompt.md').write_text(prompt, encoding='utf-8')
+          PY
+
+      - name: Run Codex with workspace permissions
+        uses: openai/codex-action@v1
+        with:
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          permission-profile: ":workspace"
+          prompt-file: ${{ runner.temp }}/codex-issue-prompt.md
+          output-file: ${{ runner.temp }}/codex-transfer/final-message.md
+
+      - name: Stage changes and export a binary patch
+        id: patch
+        env:
+          BASE_SHA: ${{ steps.base.outputs.sha }}
+        run: |
+          set -euo pipefail
+          test -f "$RUNNER_TEMP/codex-transfer/final-message.md"
+          git add --all -- .
+          git diff --cached --binary --full-index --no-renames "$BASE_SHA" -- > "$RUNNER_TEMP/codex-transfer/changes.patch"
+          if git diff --cached --quiet "$BASE_SHA" --; then
+            echo "has_changes=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_changes=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Transfer the patch and final message
+        uses: actions/upload-artifact@v4
+        with:
+          name: codex-task-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/codex-transfer/changes.patch
+            ${{ runner.temp }}/codex-transfer/final-message.md
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: codex
+    if: >-
+      needs.codex.result == 'success' &&
+      github.event.label.name == 'codex' &&
+      github.actor == github.repository_owner &&
+      github.triggering_actor == github.repository_owner &&
+      github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    steps:
+      - name: Check out the exact base used by Codex
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ needs.codex.outputs.base_sha }}
+          fetch-depth: 0
+
+      - name: Download only this attempt's result
+        uses: actions/download-artifact@v4
+        with:
+          name: codex-task-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/codex-transfer
+
+      # No generated repository code or scripts are executed in this privileged job.
+      - name: Validate the patch and publish the result
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_SHA: ${{ needs.codex.outputs.base_sha }}
+          HAS_CHANGES: ${{ needs.codex.outputs.has_changes }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          import subprocess
+          from pathlib import Path, PurePosixPath
+
+          def command(*args, env=None, capture=False):
+              return subprocess.run(
+                  list(args), check=True, env=env,
+                  stdout=subprocess.PIPE if capture else None,
+              )
+
+          def git(*args, env=None):
+              return command('git', *args, env=env, capture=True).stdout
+
+          def check_paths(names):
+              changed = [name for name in names.split(b'\0') if name]
+              if not changed:
+                  raise SystemExit('Patch contains no changes.')
+              for raw in changed:
+                  name = raw.decode('utf-8', errors='strict')
+                  parts = PurePosixPath(name).parts
+                  if (
+                      not parts or name.startswith('/') or '\\' in name
+                      or '..' in parts or parts[0].casefold() in ('.github', '.git')
+                  ):
+                      raise SystemExit(f'Forbidden patch path: {name}')
+
+          temporary = Path(os.environ['RUNNER_TEMP'])
+          transfer = temporary / 'codex-transfer'
+          patch = transfer / 'changes.patch'
+          final = transfer / 'final-message.md'
+          if patch.is_symlink() or final.is_symlink() or not patch.is_file() or not final.is_file():
+              raise SystemExit('Missing or invalid result files.')
+          message = final.read_text(encoding='utf-8')
+          event = json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_text(encoding='utf-8'))
+          issue = event['issue']
+          number = str(issue['number'])
+          run_id = os.environ['GITHUB_RUN_ID']
+          if not number.isdecimal() or not run_id.isdecimal():
+              raise SystemExit('Invalid issue number or run ID.')
+          repository = os.environ['GITHUB_REPOSITORY']
+          base = os.environ['BASE_SHA']
+          if not re.fullmatch(r'[0-9a-f]{40}', base) or git('rev-parse', 'HEAD').decode().strip() != base:
+              raise SystemExit('Base commit does not match the Codex job.')
+          has_changes = os.environ['HAS_CHANGES']
+          if has_changes not in ('true', 'false'):
+              raise SystemExit('Invalid change flag.')
+          if has_changes == 'false':
+              if patch.stat().st_size:
+                  raise SystemExit('Unexpected patch for a no-change result.')
+              command('gh', 'issue', 'comment', number, '--repo', repository, '--body-file', str(final))
+              raise SystemExit(0)
+          if not patch.stat().st_size:
+              raise SystemExit('The change flag is true but the patch is empty.')
+
+          # Inspect the resulting index, not patch-header text: handles binary files,
+          # quoted/non-ASCII names, deletes, and both sides of renames without
+          # writing any generated file into the privileged job's working tree.
+          index = temporary / 'codex-guard.index'
+          guard_env = dict(os.environ, GIT_INDEX_FILE=str(index))
+          try:
+              git('read-tree', base, env=guard_env)
+              git('apply', '--cached', '--binary', str(patch), env=guard_env)
+              names = git('diff', '--cached', '--name-only', '--no-renames', '-z', base, '--', env=guard_env)
+              check_paths(names)
+              expected_tree = git('write-tree', env=guard_env).decode().strip()
+          finally:
+              index.unlink(missing_ok=True)
+
+          branch = f'codex/issue-{number}-{run_id}'
+          remote = git('ls-remote', '--heads', 'origin', f'refs/heads/{branch}').strip()
+          if remote:
+              # GITHUB_RUN_ID is unchanged by a rerun. Reuse its branch safely;
+              # never force-push or discard existing changes on that branch.
+              git('fetch', 'origin', f'refs/heads/{branch}:refs/remotes/origin/{branch}')
+              git('switch', '--create', branch, '--track', f'origin/{branch}')
+              if git('rev-parse', 'HEAD^{tree}').decode().strip() != expected_tree:
+                  git('apply', '--3way', '--index', '--binary', str(patch))
+          else:
+              git('switch', '--create', branch, base)
+              git('apply', '--index', '--binary', str(patch))
+          # Also reject forbidden changes already present on a reused run branch.
+          check_paths(git('diff', '--cached', '--name-only', '--no-renames', '-z', base, '--'))
+          git('config', 'user.name', 'github-actions[bot]')
+          git('config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com')
+          staged = subprocess.run(['git', 'diff', '--cached', '--quiet', '--']).returncode
+          if staged == 1:
+              git('-c', 'core.hooksPath=/dev/null', 'commit', '-m', f'Address issue #{number} with Codex')
+          elif staged != 0:
+              raise SystemExit('Could not inspect staged changes.')
+          git('push', '--set-upstream', 'origin', f'HEAD:refs/heads/{branch}')
+
+          body = temporary / 'codex-pr-body.md'
+          body.write_text(message.rstrip() + f'\n\nCloses #{number}\n', encoding='utf-8')
+          prs = json.loads(command(
+              'gh', 'pr', 'list', '--repo', repository, '--head', branch,
+              '--base', 'main', '--state', 'open', '--json', 'url', capture=True,
+          ).stdout)
+          if prs:
+              url = prs[0]['url']
+              command('gh', 'pr', 'edit', url, '--repo', repository, '--body-file', str(body))
+          else:
+              url = command(
+                  'gh', 'pr', 'create', '--repo', repository, '--base', 'main',
+                  '--head', branch, '--title', f"Codex: #{number} {issue['title']}"[:240],
+                  '--body-file', str(body), capture=True,
+              ).stdout.decode().strip()
+          if not re.fullmatch(r'https://github\.com/' + re.escape(repository) + r'/pull/[0-9]+', url):
+              raise SystemExit('Unexpected pull request URL.')
+          comment = temporary / 'codex-issue-comment.md'
+          comment.write_text(f'Codexが変更を作成しました。\n\n{url}\n', encoding='utf-8')
+          command('gh', 'issue', 'comment', number, '--repo', repository, '--body-file', str(comment))
+          PY

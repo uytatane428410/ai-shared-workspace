@@ -1,0 +1,9 @@
+VOICEVOX:東北きりたん
+VOICEVOX:ずんだもん
+
+AIアンマン役　東北きりたん（ノーマル、speedScale 1.0）
+ミオ役　ずんだもん（ノーマル、speedScale 1.5）
+台本　Issue #66（元資料名 Vir_aym.docx）
+音声の再利用時も各規約を遵守してください。
+https://voicevox.hiroshiba.jp/term/
+https://zunko.jp/con_ongen_kiyaku.html

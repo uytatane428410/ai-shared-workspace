@@ -1,0 +1,20 @@
+{
+  "duration": 71.25,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "lufs": "-17.52",
+  "true_peak_dbfs": "-0.60",
+  "bytes": 2466955,
+  "sha256": "9859a900fdb8064c95306a6619912e78a5b05b79617f4e03859754d10279b6b2",
+  "decoded_video_frames": 1710,
+  "decoded_audio_frames": 1670,
+  "speedScale": 1.5,
+  "voice": "VOICEVOX:ずんだもん（ノーマル）",
+  "speech_duration": 67.24266666666666,
+  "credit_start": 67.24266666666666,
+  "credit_duration": 4,
+  "source": "https://www.pmda.go.jp/PmdaSearch/iyakuDetail/780069_3399008F1025_1_31",
+  "medical_deviation": "原台本5〜7日前の一律推奨はPMDA8.2と不一致のため訂正、原版は未置換"
+}

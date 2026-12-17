@@ -1,0 +1,6 @@
+VOICEVOX：ずんだもん
+https://voicevox.hiroshiba.jp/term/
+https://zunko.jp/con_ongen_kiyaku.html
+Noto Sans CJK JP / Adobe・Google / SIL Open Font License 1.1 / https://openfontlicense.org/ / フォント改変なし、字形を映像へ描画
+図形・模式図：Codex作成（解剖学的形状や分子結合の実測モデルではない）
+BGM・効果音・外部画像・3Dモデルなし。

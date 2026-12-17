@@ -1,0 +1,17 @@
+{
+  "source_turns": 203,
+  "source_roles": {
+    "AIアンマン": 101,
+    "ミオ": 102
+  },
+  "synthesis_manifest_turns": 204,
+  "all_source_speakers_and_speeds_matched": true,
+  "cross_quiz_14_pauses_present": true,
+  "duration_seconds": 1222.810667,
+  "decoded_audio_frames": 50952,
+  "integrated_LUFS": "-17.54",
+  "true_peak_dBFS": "-0.81",
+  "bytes": 14674870,
+  "sha256": "41443a1ad42b3df1c2f71097ee32b4c693f1ac6246d7c5f7ddf804fda1d72a37",
+  "path": "C:\\Users\\tengb\\AppData\\Local\\Temp\\Codex66\\抗ウイルス薬思い出しポッドキャスト_アンマンきりたん_ミオずんだもん.mp3"
+}

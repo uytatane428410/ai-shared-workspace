@@ -1,0 +1,46 @@
+{
+  "model": "Whisper large-v3",
+  "initial_prompt": null,
+  "checks": [
+    {
+      "source_id": 168,
+      "expected": "ドルテグラビル",
+      "start_seconds": 1043.6853333333333,
+      "end_seconds": 1051.0373333333334,
+      "transcript": "HIVインテグラーゼ素材で組み込みを止めます",
+      "recognized_exactly": false
+    },
+    {
+      "source_id": 172,
+      "expected": "グレカプレビル",
+      "start_seconds": 1058.24,
+      "end_seconds": 1065.6773333333333,
+      "transcript": "グレ隠れビルC型肝炎、NS3-4Aプロテアーゼ疎外です",
+      "recognized_exactly": false
+    },
+    {
+      "source_id": 174,
+      "expected": "ベルパタスビル",
+      "start_seconds": 1065.6773333333333,
+      "end_seconds": 1072.496,
+      "transcript": "ベルカタスビルC型カーヤ NS5A素材です",
+      "recognized_exactly": false
+    },
+    {
+      "source_id": 184,
+      "expected": "ファビピラビル",
+      "start_seconds": 1100.5706666666667,
+      "end_seconds": 1108.4133333333334,
+      "transcript": "ファビケラビルインフルエンザ、RNA依存性、RNAポリメラーゼ素材です",
+      "recognized_exactly": false
+    },
+    {
+      "source_id": 186,
+      "expected": "ガンシクロビル",
+      "start_seconds": 1108.4133333333334,
+      "end_seconds": 1115.4453333333333,
+      "transcript": "バンシクロビルサイトメガロウイルスDNAポリメラーゼ素材です",
+      "recognized_exactly": false
+    }
+  ]
+}

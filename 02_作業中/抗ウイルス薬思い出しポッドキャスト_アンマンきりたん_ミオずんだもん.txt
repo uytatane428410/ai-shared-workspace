@@ -1,0 +1,9 @@
+抗ウイルス薬①②③ 思い出しポッドキャスト
+AIアンマン役　VOICEVOX:東北きりたん（ノーマル、speedScale 1.0）
+ミオ役　VOICEVOX:ずんだもん（ノーマル、speedScale 1.5）
+
+VOICEVOXプロジェクト／SSS LLC.
+生成音声を結合し、無音挿入・音量調整・MP3変換を行いました。
+利用時は次の規約を遵守してください。
+https://voicevox.hiroshiba.jp/term/
+https://zunko.jp/con_ongen_kiyaku.html

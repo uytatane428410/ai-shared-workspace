@@ -1,0 +1,379 @@
+[
+  {
+    "number": 1,
+    "name": "ルビプロストン",
+    "path": "02_作業中/ショート作り直し/batchA/ショート作り直し_A_01_ルビプロストン.mp4",
+    "duration_seconds": 60.8,
+    "resolution": [
+      1080,
+      1920
+    ],
+    "fps": 5,
+    "bytes": 1644110,
+    "integrated_LUFS": -17.52,
+    "true_peak_dBFS": -1.32,
+    "sha256": "584a05d634067b9e7d7faf59052e54798df717b298172bfcb16571c28194bb0e",
+    "voice": "VOICEVOX:ずんだもん（ノーマル）",
+    "speaker": 3,
+    "speedScale": 1.5,
+    "source_narration_sha256": "baa04bdc18df4ba3ce6e435efb5f8d50efd4c5fcafd2e377a09d610e2b5bb9ba",
+    "drug_name_recognized": true,
+    "full_video_decode": "passed",
+    "narration_text_unchanged": true,
+    "source_urls": [
+      "https://www.pmda.go.jp/PmdaSearch/iyakuDetail/671450_2359006M1025_3_04"
+    ]
+  },
+  {
+    "number": 2,
+    "name": "リナクロチド",
+    "path": "02_作業中/ショート作り直し/batchA/ショート作り直し_A_02_リナクロチド.mp4",
+    "duration_seconds": 64.4,
+    "resolution": [
+      1080,
+      1920
+    ],
+    "fps": 5,
+    "bytes": 1764882,
+    "integrated_LUFS": -17.46,
+    "true_peak_dBFS": -1.71,
+    "sha256": "169852df623fc4af9bb559ad0f611c42906b9446a8de16d27108862d3107fb23",
+    "voice": "VOICEVOX:ずんだもん（ノーマル）",
+    "speaker": 3,
+    "speedScale": 1.5,
+    "source_narration_sha256": "0c76d4ed4685699dbdcea7e8fe15dc21f5a32fe4fe16c515c7fca2abf2a345b7",
+    "drug_name_recognized": true,
+    "full_video_decode": "passed",
+    "narration_text_unchanged": true,
+    "source_urls": [
+      "https://www.info.pmda.go.jp/go/pack/2399017F1020_1_07/2399017F1020_1_07?view=body&lang=ja"
+    ]
+  },
+  {
+    "number": 3,
+    "name": "エロビキシバット",
+    "path": "02_作業中/ショート作り直し/batchA/ショート作り直し_A_03_エロビキシバット.mp4",
+    "duration_seconds": 61.8,
+    "resolution": [
+      1080,
+      1920
+    ],
+    "fps": 5,
+    "bytes": 1686485,
+    "integrated_LUFS": -17.49,
+    "true_peak_dBFS": -1.27,
+    "sha256": "6e641934b1ac885692967c8586009cf4859a1e44e997ea93e08c07b37b29d72c",
+    "voice": "VOICEVOX:ずんだもん（ノーマル）",
+    "speaker": 3,
+    "speedScale": 1.5,
+    "source_narration_sha256": "5f5c5def04f37775a3be2c555da02b0e5a888ea8ed56066cdede849e8e2f9123",
+    "drug_name_recognized": true,
+    "full_video_decode": "passed",
+    "narration_text_unchanged": true,
+    "source_urls": [
+      "https://www.info.pmda.go.jp/go/pack/2359008F1025_2_06/2359008F1025_2_06?view=body&lang=ja"
+    ]
+  },
+  {
+    "number": 4,
+    "name": "アシクロビル",
+    "path": "02_作業中/ショート作り直し/batchA/ショート作り直し_A_04_アシクロビル.mp4",
+    "duration_seconds": 60.8,
+    "resolution": [
+      1080,
+      1920
+    ],
+    "fps": 5,
+    "bytes": 1649986,
+    "integrated_LUFS": -17.6,
+    "true_peak_dBFS": -1.9,
+    "sha256": "e7b9bb48ecc7052b913a2330ef58ac64edc3b515d3dd63cad2ecf5c881024d54",
+    "voice": "VOICEVOX:ずんだもん（ノーマル）",
+    "speaker": 3,
+    "speedScale": 1.5,
+    "source_narration_sha256": "73f61c0e63234757ff189aa31d072b4ab6d72d3a6caaf8278b444f8187acba4c",
+    "drug_name_recognized": true,
+    "full_video_decode": "passed",
+    "narration_text_unchanged": true,
+    "source_urls": [
+      "https://www.pmda.go.jp/PmdaSearch/iyakuDetail/340278_6250002D1024_1_17"
+    ]
+  },
+  {
+    "number": 5,
+    "name": "バラシクロビル",
+    "path": "02_作業中/ショート作り直し/batchA/ショート作り直し_A_05_バラシクロビル.mp4",
+    "duration_seconds": 61.2,
+    "resolution": [
+      1080,
+      1920
+    ],
+    "fps": 5,
+    "bytes": 1690153,
+    "integrated_LUFS": -17.66,
+    "true_peak_dBFS": -1.82,
+    "sha256": "6306f3499e6c284af8690d01a25dafee561a09b16a58ae6a21b71184cf46598a",
+    "voice": "VOICEVOX:ずんだもん（ノーマル）",
+    "speaker": 3,
+    "speedScale": 1.5,
+    "source_narration_sha256": "c0b2e628f938a6f91ac5e4dc81b64e9c11e6879d260e75d90ca315a3ff51ff9d",
+    "drug_name_recognized": true,
+    "full_video_decode": "passed",
+    "narration_text_unchanged": true,
+    "source_urls": [
+      "https://www.pmda.go.jp/PmdaSearch/iyakuDetail/340278_6250019F1020_1_22"
+    ]
+  },
+  {
+    "number": 6,
+    "name": "ビダラビン",
+    "path": "02_作業中/ショート作り直し/batchA/ショート作り直し_A_06_ビダラビン.mp4",
+    "duration_seconds": 62.0,
+    "resolution": [
+      1080,
+      1920
+    ],
+    "fps": 5,
+    "bytes": 1753765,
+    "integrated_LUFS": -17.51,
+    "true_peak_dBFS": -1.87,
+    "sha256": "bbc2c8b2858c14bde686677453eacc427eaf81804d35cc396dde5037e4d38f48",
+    "voice": "VOICEVOX:ずんだもん（ノーマル）",
+    "speaker": 3,
+    "speedScale": 1.5,
+    "source_narration_sha256": "8d34c8162bb12064202048273f00ae8a05e9d745ef555ba1ab58603053f66caf",
+    "drug_name_recognized": true,
+    "full_video_decode": "passed",
+    "narration_text_unchanged": true,
+    "source_urls": [
+      "https://www.pmda.go.jp/PmdaSearch/iyakuDetail/790005_6250400D1044_1_07",
+      "https://www.pmda.go.jp/PmdaSearch/iyakuDetail/670109_6250700M1219_1_03"
+    ]
+  },
+  {
+    "number": 7,
+    "name": "ホスカルネット",
+    "path": "02_作業中/ショート作り直し/batchA/ショート作り直し_A_07_ホスカルネット.mp4",
+    "duration_seconds": 60.0,
+    "resolution": [
+      1080,
+      1920
+    ],
+    "fps": 5,
+    "bytes": 1548929,
+    "integrated_LUFS": -17.52,
+    "true_peak_dBFS": -1.57,
+    "sha256": "cd48991eebcdc0bb8eded63c4cd1abb1fb124cac87d75113fda768f955173edb",
+    "voice": "VOICEVOX:ずんだもん（ノーマル）",
+    "speaker": 3,
+    "speedScale": 1.5,
+    "source_narration_sha256": "b16046055a29ab26dcf62dfeb252a15f8f9920d94c53cab334114e8f4673c879",
+    "drug_name_recognized": true,
+    "full_video_decode": "passed",
+    "narration_text_unchanged": true,
+    "source_urls": [
+      "https://www.pmda.go.jp/PmdaSearch/iyakuDetail/850372_6250403A1033_3_05"
+    ]
+  },
+  {
+    "number": 8,
+    "name": "アメナメビル",
+    "path": "02_作業中/ショート作り直し/batchA/ショート作り直し_A_08_アメナメビル.mp4",
+    "duration_seconds": 61.4,
+    "resolution": [
+      1080,
+      1920
+    ],
+    "fps": 5,
+    "bytes": 1773106,
+    "integrated_LUFS": -17.61,
+    "true_peak_dBFS": -1.89,
+    "sha256": "2855b4052087fb951d1bcbe7931cb6996d8ed818e08228c8940c6dbaeae4824e",
+    "voice": "VOICEVOX:ずんだもん（ノーマル）",
+    "speaker": 3,
+    "speedScale": 1.5,
+    "source_narration_sha256": "cda1d0801ab371b52703476efea738485c6046b3d66de7036bad2f9103b33225",
+    "drug_name_recognized": true,
+    "full_video_decode": "passed",
+    "narration_text_unchanged": true,
+    "source_urls": [
+      "https://www.info.pmda.go.jp/go/pack/6250046F1028_1_07/6250046F1028_1_07?view=body&lang=ja"
+    ]
+  },
+  {
+    "number": 9,
+    "name": "アマンタジン",
+    "path": "02_作業中/ショート作り直し/batchA/ショート作り直し_A_09_アマンタジン.mp4",
+    "duration_seconds": 60.0,
+    "resolution": [
+      1080,
+      1920
+    ],
+    "fps": 5,
+    "bytes": 1564425,
+    "integrated_LUFS": -17.5,
+    "true_peak_dBFS": -1.82,
+    "sha256": "c95497a78627832746eea8b51b99729222db35b984ed0f024f641de6ce025609",
+    "voice": "VOICEVOX:ずんだもん（ノーマル）",
+    "speaker": 3,
+    "speedScale": 1.5,
+    "source_narration_sha256": "06880ba86a79ac16e1053d428843aee67eba3a31ad3cb129e9473c7e40ab8992",
+    "drug_name_recognized": true,
+    "full_video_decode": "passed",
+    "narration_text_unchanged": true,
+    "source_urls": [
+      "https://www.pmda.go.jp/PmdaSearch/iyakuDetail/480866_1161001F1050_1_01"
+    ]
+  },
+  {
+    "number": 10,
+    "name": "オセルタミビル",
+    "path": "02_作業中/ショート作り直し/batchA/ショート作り直し_A_10_オセルタミビル.mp4",
+    "duration_seconds": 60.0,
+    "resolution": [
+      1080,
+      1920
+    ],
+    "fps": 5,
+    "bytes": 1546094,
+    "integrated_LUFS": -17.51,
+    "true_peak_dBFS": -1.37,
+    "sha256": "4b41e5eceaaca282f13cac9efc80f3cea304af0e5c60f0b71d4a6d5e0dffc9cb",
+    "voice": "VOICEVOX:ずんだもん（ノーマル）",
+    "speaker": 3,
+    "speedScale": 1.5,
+    "source_narration_sha256": "b6fd2684b781bc34dd90e41978bfa3cdcedc53bacb0d6f04b88ff2453670cd8c",
+    "drug_name_recognized": true,
+    "full_video_decode": "passed",
+    "narration_text_unchanged": true,
+    "source_urls": [
+      "https://www.pmda.go.jp/PmdaSearch/iyakuDetail/450045_6250021M1027_1_40"
+    ]
+  },
+  {
+    "number": 11,
+    "name": "ザナミビル",
+    "path": "02_作業中/ショート作り直し/batchA/ショート作り直し_A_11_ザナミビル.mp4",
+    "duration_seconds": 60.0,
+    "resolution": [
+      1080,
+      1920
+    ],
+    "fps": 5,
+    "bytes": 1532095,
+    "integrated_LUFS": -17.5,
+    "true_peak_dBFS": -1.7,
+    "sha256": "d90dee7d073ea490cffca8202ad3dfc4d787a0109e0a84283338fd295ac1b7a4",
+    "voice": "VOICEVOX:ずんだもん（ノーマル）",
+    "speaker": 3,
+    "speedScale": 1.5,
+    "source_narration_sha256": "10cd1fda36c872b362311845f7890c3cd3b8a357fdb36151cba41d5e84be979e",
+    "drug_name_recognized": true,
+    "full_video_decode": "passed",
+    "narration_text_unchanged": true,
+    "source_urls": [
+      "https://www.pmda.go.jp/PmdaSearch/iyakuDetail/340278_6250702G1028_1_24"
+    ]
+  },
+  {
+    "number": 12,
+    "name": "ラニナミビル",
+    "path": "02_作業中/ショート作り直し/batchA/ショート作り直し_A_12_ラニナミビル.mp4",
+    "duration_seconds": 60.0,
+    "resolution": [
+      1080,
+      1920
+    ],
+    "fps": 5,
+    "bytes": 1529620,
+    "integrated_LUFS": -17.51,
+    "true_peak_dBFS": -1.54,
+    "sha256": "5b0122c07305ecc9adceb6cb3c3a608f3c2c4f6d132f27d236c69b7e6ce89361",
+    "voice": "VOICEVOX:ずんだもん（ノーマル）",
+    "speaker": 3,
+    "speedScale": 1.5,
+    "source_narration_sha256": "431d2b86a10bf018e340e64b33c9ae3ea17204e47da954263be18ac5bb62920e",
+    "drug_name_recognized": true,
+    "full_video_decode": "passed",
+    "narration_text_unchanged": true,
+    "source_urls": [
+      "https://www.pmda.go.jp/PmdaSearch/iyakuDetail/430574_6250703G1022_1_20",
+      "https://www.pmda.go.jp/PmdaSearch/iyakuDetail/430574_6250703G2029_1_03"
+    ]
+  },
+  {
+    "number": 13,
+    "name": "ペラミビル",
+    "path": "02_作業中/ショート作り直し/batchA/ショート作り直し_A_13_ペラミビル.mp4",
+    "duration_seconds": 60.0,
+    "resolution": [
+      1080,
+      1920
+    ],
+    "fps": 5,
+    "bytes": 1536780,
+    "integrated_LUFS": -17.54,
+    "true_peak_dBFS": -1.61,
+    "sha256": "d114ac7e90f1d96e26144d15f2c0b6a07537732ea45e90e61ea5d15827ffa992",
+    "voice": "VOICEVOX:ずんだもん（ノーマル）",
+    "speaker": 3,
+    "speedScale": 1.5,
+    "source_narration_sha256": "b82fb4ff14a674a8a967170c613eb63bbcf6cfb650f61fb514759db621053204",
+    "drug_name_recognized": true,
+    "full_video_decode": "passed",
+    "narration_text_unchanged": true,
+    "source_urls": [
+      "https://www.info.pmda.go.jp/go/pack/6250405A1032_1_15/6250405A1032_1_15?view=body&lang=ja"
+    ]
+  },
+  {
+    "number": 14,
+    "name": "ファビピラビル",
+    "path": "02_作業中/ショート作り直し/batchA/ショート作り直し_A_14_ファビピラビル.mp4",
+    "duration_seconds": 60.8,
+    "resolution": [
+      1080,
+      1920
+    ],
+    "fps": 5,
+    "bytes": 1711702,
+    "integrated_LUFS": -17.56,
+    "true_peak_dBFS": -1.63,
+    "sha256": "6dda66a44bd4e855ca7b54b890523e701761b966810849ba4530e43628c7e2f0",
+    "voice": "VOICEVOX:ずんだもん（ノーマル）",
+    "speaker": 3,
+    "speedScale": 1.5,
+    "source_narration_sha256": "91a178646639a86f70c0f7bc8996328898626bd01c63ed3e44091fbb62e4754f",
+    "drug_name_recognized": true,
+    "full_video_decode": "passed",
+    "narration_text_unchanged": true,
+    "source_urls": [
+      "https://www.pmda.go.jp/PmdaSearch/iyakuDetail/400022_6250054F1022_1_01"
+    ]
+  },
+  {
+    "number": 15,
+    "name": "バロキサビル",
+    "path": "02_作業中/ショート作り直し/batchA/ショート作り直し_A_15_バロキサビル.mp4",
+    "duration_seconds": 60.0,
+    "resolution": [
+      1080,
+      1920
+    ],
+    "fps": 5,
+    "bytes": 1588440,
+    "integrated_LUFS": -17.55,
+    "true_peak_dBFS": -1.84,
+    "sha256": "072f1f3a3b81b2425eb1dd6c879a37448f074e48eb32b595ab343e97f0bbcc3d",
+    "voice": "VOICEVOX:ずんだもん（ノーマル）",
+    "speaker": 3,
+    "speedScale": 1.5,
+    "source_narration_sha256": "60d5b39cfe601f8a43d045c6d1c4261f8cc6f72727177ed129feadb9aebcb983",
+    "drug_name_recognized": true,
+    "full_video_decode": "passed",
+    "narration_text_unchanged": true,
+    "source_urls": [
+      "https://www.pmda.go.jp/PmdaSearch/iyakuDetail/340018_6250047F1022_1_21"
+    ]
+  }
+]

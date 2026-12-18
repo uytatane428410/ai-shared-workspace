@@ -1,0 +1,20 @@
+{
+  "source": "PDB 4YAY",
+  "retained_chain": "A",
+  "human_AT1_author_residue_range": [
+    12,
+    319
+  ],
+  "retained_AT1_CA_count": 288,
+  "retained_ligand": "ZD7 / ZD7155",
+  "ligand_atom_count": 33,
+  "removed_BRIL_author_residue_range": [
+    1001,
+    1106
+  ],
+  "removed_atom_count": 821,
+  "other_chains_in_source": [],
+  "ligand_pose_unchanged": true,
+  "source_resolution_A": 2.9,
+  "engineered_mutations_present": true
+}

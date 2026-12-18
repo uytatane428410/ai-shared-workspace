@@ -1,0 +1,18 @@
+{
+  "duration": 71.583333,
+  "width": 1920,
+  "height": 1080,
+  "bytes": 1628211,
+  "sha256": "e1f1d745ff282aa8290ca50eedde33b54d30d70983022687957ca6d0e5c0581d",
+  "lufs": -17.53,
+  "true_peak_dbfs": -0.85,
+  "video_frames_decoded": 859,
+  "audio_frames_decoded": 1677,
+  "speech_duration": 59.52,
+  "credit_start": 59.52,
+  "credit_end": 71.583333,
+  "speaker_id": 3,
+  "speedScale": 1.5,
+  "full_decode": "passed",
+  "credit_frame_extracted_from_final_mp4": true
+}

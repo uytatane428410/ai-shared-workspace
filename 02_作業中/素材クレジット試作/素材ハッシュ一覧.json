@@ -1,0 +1,27 @@
+[
+  {
+    "file": "3d-vh-f-kidney-l.glb",
+    "bytes": 1356736,
+    "sha256": "58f0227d45b14d7bcfd2ed05a7bcd76000051ea08d52f844feebd70d612f8084"
+  },
+  {
+    "file": "4YAY.pdb",
+    "bytes": 542457,
+    "sha256": "0e42b7729776e2f23f63d5ccea31179eed53e6c16685eaa83626294eb7d2e771"
+  },
+  {
+    "file": "4YAY_AT1_ZD7155_filtered.pdb",
+    "bytes": 190869,
+    "sha256": "e7b19a1732192197b33b6f4f159e71a68fd46a0344a2e18736c004b2d91e0d37"
+  },
+  {
+    "file": "kidney-metadata.json",
+    "bytes": 9195,
+    "sha256": "51de423554fd7260c4df737284fbd9241bd107498a446f1dbc9a4aa30d64772a"
+  },
+  {
+    "file": "権利確認記録.md",
+    "bytes": 905,
+    "sha256": "fb2a3b127debfb73142c539966fb7302b6ef3a64260a3836c43bfb625509a1c4"
+  }
+]

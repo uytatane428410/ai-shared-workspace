@@ -1,0 +1,3 @@
+
+"01_入力/素材/Issue95/*.json" -text
+"01_入力/素材/Issue95/*.pdb" -text whitespace=-blank-at-eol,cr-at-eol

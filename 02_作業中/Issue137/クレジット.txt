@@ -1,0 +1,5 @@
+復習表「細胞モデルで見る：オルガネラと抗ウイルス薬の作用場所」（2026-12-18作成）
+細胞モデル   /   MAT-0103
+クレジットは動物細胞 / Codex、DNAは [MAT-0098](MAT-0098.md) PDB 1BNA / Drew, H.R. ほか / https://www.rcsb.org/structure/1BNA / CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ 。C4′座標を回転・縮尺変更し、二本の骨格と12塩基対を略示。元データはLF換算で台帳と一致。
+RNAは模式表現です。
+VOICEVOX:ずんだもん

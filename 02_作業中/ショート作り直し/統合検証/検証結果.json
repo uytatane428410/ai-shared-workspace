@@ -1,0 +1,68 @@
+{
+  "source_prs": [
+    {
+      "pr": 80,
+      "branch": "codex/issue-79-50094521823",
+      "sha": "a19a4b3f1632cde57162e5bcb9ada839dbb054fa",
+      "resolved_shared_files": []
+    },
+    {
+      "pr": 82,
+      "branch": "codex/issue-81-50097188585",
+      "sha": "25f9edc48c602076956a915842af60931129fc4f",
+      "resolved_shared_files": []
+    },
+    {
+      "pr": 84,
+      "branch": "codex/issue-83-50099818639",
+      "sha": "fffeedbde7e36a10f663fa69c440b55323842284",
+      "resolved_shared_files": []
+    },
+    {
+      "pr": 86,
+      "branch": "codex/issue-85-50102509380",
+      "sha": "5d27d2fb53763e87b5ebd922809e7ad1453ba0b6",
+      "resolved_shared_files": []
+    },
+    {
+      "pr": 88,
+      "branch": "codex/issue-87-50181335545",
+      "sha": "85b6e80354f5b20f46cda10f1c8d263bda7ec329",
+      "resolved_shared_files": []
+    },
+    {
+      "pr": 90,
+      "branch": "codex/issue-89-50186340805",
+      "sha": "bd45bfb7827eb18da254f71a464b54d0059d1717",
+      "resolved_shared_files": []
+    },
+    {
+      "pr": 92,
+      "branch": "codex/issue-91-50188629057",
+      "sha": "b817702422e23d60aea010fe3e133d7117c1171d",
+      "resolved_shared_files": []
+    },
+    {
+      "pr": 94,
+      "branch": "codex/issue-93-50191175820",
+      "sha": "928a674bcd4cb99254f3ce0d2c73ba7b6b72ba30",
+      "resolved_shared_files": []
+    }
+  ],
+  "video_count": 114,
+  "counts": {
+    "batchA": 15,
+    "batchB": 19,
+    "batchB修正": 3,
+    "batchC1": 13,
+    "batchC2": 13,
+    "batchC3": 14,
+    "batchC4": 14,
+    "batchC5": 13,
+    "batchC修正": 10
+  },
+  "all_source_video_blobs_preserved": true,
+  "fake_c2_video_absent": true,
+  "shared_conflict_markers": 0,
+  "all_source_shared_additions_preserved_except_forbidden_fake_video_exception": true
+}

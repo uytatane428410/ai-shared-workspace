@@ -1,0 +1,244 @@
+{
+  "recovered_run": 50476240776,
+  "artifact_sha256": "7db8f326889581b54a74f53c3e95c8714402e532ccf659c6abb8155daa298cf5",
+  "verification": "Blender 5.0.0 reload and frame60 Cycles OptiX rendering repeated independently; source report hashes matched 7/7",
+  "models": [
+    {
+      "model": "デフォルトモデル_シグナル伝達_実構造入り.blend",
+      "bytes": 7893480,
+      "sha256": "bbf36541d91094aa4285ce4aa7a3e39f1cf05bbac57e9bf5e7301700f257b4cf",
+      "reload": "passed",
+      "frame60_render": "passed",
+      "engine": "Cycles OptiX GPU",
+      "gpu_temperature_memory": "19, 1467, 16303",
+      "collections": [
+        "01｜模式図・原本",
+        "02｜実構造 PDB",
+        "作用点・経路",
+        "内部空間・透視外殻",
+        "撮影・三点照明",
+        "断面用・位置調整可",
+        "核・転写",
+        "細胞膜・脂質二重層",
+        "膜タンパク質とリガンド",
+        "見出し"
+      ],
+      "required_pdb_ids_found": [],
+      "object_count": 382,
+      "text_labels": [
+        "B2-AR  /  2RH1",
+        "CCR5  /  4MBS",
+        "B1-AR  /  2YCW",
+        "SGLT2  /  7VSI",
+        "M2  /  3UON",
+        "AT1  /  4YAY",
+        "RCSB PDB    /    C-ALPHA TRACE"
+      ]
+    },
+    {
+      "model": "デフォルトモデル_副腎_実構造入り.blend",
+      "bytes": 1314946,
+      "sha256": "9eb649676979c3a3885cf1dd90c6dce5e8e6e68331ac3b6a6939e933f6e08ccc",
+      "reload": "passed",
+      "frame60_render": "passed",
+      "engine": "Cycles OptiX GPU",
+      "gpu_temperature_memory": "20, 1467, 16303",
+      "collections": [
+        "01 内部構造",
+        "01｜模式図・原本",
+        "02 半透明外郭",
+        "02｜実構造 PDB",
+        "03 断面ツール",
+        "04 代表細胞・脂質二重層",
+        "05 膜タンパク質・リガンド",
+        "06 組織固有の機能",
+        "07 解説",
+        "08 撮影"
+      ],
+      "required_pdb_ids_found": [],
+      "object_count": 313,
+      "text_labels": [
+        "AT1  /  4YAY",
+        "ACE  /  1O86",
+        "ENaC  /  6BQN",
+        "RCSB PDB    /    C-ALPHA TRACE"
+      ]
+    },
+    {
+      "model": "デフォルトモデル_生殖器_実構造入り.blend",
+      "bytes": 1495676,
+      "sha256": "f36a9aa4f32865b0663ffdbf9095a865e9525e0e8e364339f8e3191a37f22433",
+      "reload": "passed",
+      "frame60_render": "passed",
+      "engine": "Cycles OptiX GPU",
+      "gpu_temperature_memory": "21, 1467, 16303",
+      "collections": [
+        "01 内部構造",
+        "01｜模式図・原本",
+        "02 半透明外郭",
+        "02｜実構造 PDB",
+        "03 断面ツール",
+        "04 代表細胞・脂質二重層",
+        "05 膜タンパク質・リガンド",
+        "06 組織固有の機能",
+        "07 解説",
+        "08 撮影"
+      ],
+      "required_pdb_ids_found": [
+        "1ERE",
+        "1T7T"
+      ],
+      "object_count": 809,
+      "text_labels": [
+        "ER-alpha  /  1ERE",
+        "AR  /  1T7T",
+        "DNA  /  1BNA",
+        "RCSB PDB    /    BACKBONE   +   DNA (P)"
+      ]
+    },
+    {
+      "model": "デフォルトモデル_甲状腺_実構造入り.blend",
+      "bytes": 960662,
+      "sha256": "acf24191094d71a8828d024b0b06c6afff27ffd34fe0e0aa0d3e8af31d936b92",
+      "reload": "passed",
+      "frame60_render": "passed",
+      "engine": "Cycles OptiX GPU",
+      "gpu_temperature_memory": "21, 1467, 16303",
+      "collections": [
+        "01 内部構造",
+        "01｜模式図・原本",
+        "02 半透明外郭",
+        "02｜実構造 PDB",
+        "03 断面ツール",
+        "04 代表細胞・脂質二重層",
+        "05 膜タンパク質・リガンド",
+        "06 組織固有の機能",
+        "07 解説",
+        "08 撮影"
+      ],
+      "required_pdb_ids_found": [],
+      "object_count": 337,
+      "text_labels": [
+        "DNA  /  1BNA",
+        "B2-AR  /  2RH1",
+        "B1-AR  /  2YCW",
+        "RCSB PDB    /    BACKBONE   +   DNA (P)"
+      ]
+    },
+    {
+      "model": "デフォルトモデル_胃_実構造入り.blend",
+      "bytes": 1091383,
+      "sha256": "f8e2dded6ba5927ae2c137e8081e9d7f61e0a91fb985e30b01af9a99243dc1cd",
+      "reload": "passed",
+      "frame60_render": "passed",
+      "engine": "Cycles OptiX GPU",
+      "gpu_temperature_memory": "21, 1467, 16303",
+      "collections": [
+        "01 内部構造",
+        "01｜模式図・原本",
+        "02 半透明外郭",
+        "02｜実構造 PDB",
+        "03 断面ツール",
+        "04 代表細胞・脂質二重層",
+        "05 膜タンパク質・リガンド",
+        "06 組織固有の機能",
+        "07 解説",
+        "08 撮影"
+      ],
+      "required_pdb_ids_found": [],
+      "object_count": 334,
+      "text_labels": [
+        "M2  /  3UON",
+        "5-HT2B  /  4IB4",
+        "SERT  /  5I6X",
+        "RCSB PDB    /    C-ALPHA TRACE"
+      ]
+    },
+    {
+      "model": "デフォルトモデル_脳_実構造入り.blend",
+      "bytes": 1916097,
+      "sha256": "4e2e4f89fa85848457bc17f1b10c960994fca0ab799568a38326fe70cb0a19a9",
+      "reload": "passed",
+      "frame60_render": "passed",
+      "engine": "Cycles OptiX GPU",
+      "gpu_temperature_memory": "21, 1467, 16303",
+      "collections": [
+        "01 内部構造",
+        "01｜模式図・原本",
+        "02 半透明外郭",
+        "02｜実構造 PDB",
+        "03 断面ツール",
+        "04 代表細胞・脂質二重層",
+        "05 膜タンパク質・リガンド",
+        "06 組織固有の機能",
+        "07 解説",
+        "08 撮影"
+      ],
+      "required_pdb_ids_found": [
+        "6CM4",
+        "5I6X",
+        "6X3X",
+        "4IB4"
+      ],
+      "object_count": 343,
+      "text_labels": [
+        "D2  /  6CM4",
+        "SERT  /  5I6X",
+        "GABA-A  /  6X3X",
+        "5-HT2B  /  4IB4",
+        "HCN1  /  5U6O",
+        "RCSB PDB    /    C-ALPHA TRACE"
+      ]
+    },
+    {
+      "model": "デフォルトモデル_血液血球_実構造入り.blend",
+      "bytes": 7699769,
+      "sha256": "c39d395a622eb9e402577b04e4a75accb428d1a4419b982e73d0a674b9cfa76e",
+      "reload": "passed",
+      "frame60_render": "passed",
+      "engine": "Cycles OptiX GPU",
+      "gpu_temperature_memory": "21, 1467, 16303",
+      "collections": [
+        "01｜模式図・原本",
+        "02｜実構造 PDB",
+        "03｜模式図・免疫細胞と無機物",
+        "代表血小板・拡大",
+        "作用点・経路",
+        "内部空間・透視外殻",
+        "凝固",
+        "撮影・三点照明",
+        "断面用・位置調整可",
+        "膜タンパク質とリガンド",
+        "血球",
+        "見出し"
+      ],
+      "required_pdb_ids_found": [
+        "1HHO",
+        "1IGT",
+        "2CEI",
+        "1PPB",
+        "3FCS",
+        "4NTJ"
+      ],
+      "object_count": 431,
+      "text_labels": [
+        "Hb  /  1HHO",
+        "IgG  /  1IGT",
+        "Ferritin  /  2CEI",
+        "Thrombin  /  1PPB",
+        "GPIIb/IIIa  /  3FCS",
+        "P2Y12  /  4NTJ",
+        "RCSB PDB    /    C-ALPHA TRACE",
+        "T cell",
+        "B cell",
+        "Macrophage",
+        "Neutrophil",
+        "NK cell",
+        "Dendritic",
+        "Fe",
+        "Ca2+",
+        "Na+ / K+ / Cl-"
+      ]
+    }
+  ]
+}

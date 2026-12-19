@@ -1,0 +1,8 @@
+VOICEVOX:ずんだもん
+VOICEVOX:東北きりたん
+
+音声提供　VOICEVOX／SSS LLC.
+VOICEVOX 0.26.2 で合成し、話速調整、無音挿入、音量・ピーク調整、MP3変換を実施。BGMなし。
+ソフトウェア利用規約（版番号の表示なし） https://voicevox.hiroshiba.jp/term/
+音源利用規約（版番号の表示なし） https://zunko.jp/con_ongen_kiyaku.html
+第三者が利用する際も、各音源の利用規約とソフトウェア利用規約の許諾条件を守ってください。
